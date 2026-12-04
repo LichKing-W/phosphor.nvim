@@ -1,6 +1,6 @@
 # Phosphor for Neovim
 
-Phosphor is a dark colorscheme with green, cyan, lime, and amber accents. Its 16-color palette is used by editor highlights and Neovim's built-in terminal. It includes highlights for Tree-sitter, diagnostics, and diffs.
+Phosphor is a dark colorscheme with green, cyan, lime, and amber accents, inspired by the Phosphor Archive theme in Rex. Its 16-color palette is used by editor highlights and Neovim's built-in terminal. It includes highlights for Tree-sitter, diagnostics, and diffs.
 
 Use a true-color terminal or a Neovim GUI for the intended colors.
 
