@@ -1,19 +1,12 @@
 # Phosphor for Neovim
 
-Phosphor 是一套深色 Neovim 配色，以绿色为主，搭配青色、黄绿色和琥珀色。原有的 16 个 ANSI 色值用于编辑器高亮，也会应用到 Neovim 内置终端。
+Phosphor is a dark colorscheme with green, cyan, lime, and amber accents. Its 16-color palette is used by editor highlights and Neovim's built-in terminal. It includes highlights for Tree-sitter, diagnostics, and diffs.
 
-## 安装前
-
-使用支持真彩色的终端，或支持 RGB 颜色的 Neovim GUI。下方任选一种安装方式。如果仓库是私有的，需要用有访问权限的 GitHub 账号登录。使用 HTTPS 拉取时，可以通过 GitHub CLI 为 Git 配置凭据。
-
-```sh
-gh auth login
-gh auth setup-git --hostname github.com
-```
+Use a true-color terminal or a Neovim GUI for the intended colors.
 
 ## LazyVim
 
-在 Neovim 中运行 `:echo stdpath('config')` 查看配置目录。在该目录下创建 `lua/plugins/phosphor.lua`，写入以下内容。
+Find your Neovim configuration directory with `:echo stdpath('config')`. Create `lua/plugins/phosphor.lua` inside it and add the following plugin specs.
 
 ```lua
 return {
@@ -27,16 +20,16 @@ return {
 }
 ```
 
-如果已有同名配置文件，用上面的内容替换旧配置。若其他插件配置也设置了 LazyVim 的 `opts.colorscheme`，将它们合并为一处。如果配置目录中已有 `colors/phosphor.lua`，将那个本地副本移出配置目录，以便 Neovim 从插件仓库加载主题。
+If another plugin spec already sets LazyVim's `opts.colorscheme`, update that setting and keep one assignment. If you previously copied the theme into your config's `colors/` directory or registered a local checkout with `dir = ...`, move the copied theme aside or replace the local plugin spec so LazyVim uses the GitHub package.
 
-重启 Neovim。若插件尚未安装，运行 `:Lazy sync` 后再次启动。运行 `:echo g:colors_name`，应显示 `phosphor`。
+Restart Neovim. If the plugin is missing, run `:Lazy sync` and restart. Run `:echo g:colors_name` to confirm that the active theme is `phosphor`.
 
-## 独立的 lazy.nvim
+## Standalone lazy.nvim
 
-将以下插件条目加入现有的 lazy.nvim spec 列表。若你的 setup 使用 `{ import = "plugins" }`，也可以把该条目放进 `lua/plugins/phosphor.lua` 返回的列表中。
+Add this entry to your existing plugin specs. If your setup imports the `plugins` module, you can save this as `lua/plugins/phosphor.lua`.
 
 ```lua
-{
+return {
   "LichKing-W/phosphor.nvim",
   lazy = false,
   priority = 1000,
@@ -44,39 +37,34 @@ return {
     vim.opt.termguicolors = true
     vim.cmd.colorscheme("phosphor")
   end,
-},
+}
 ```
 
-重启 Neovim，或先运行 `:Lazy sync` 安装，再重启。
+Restart Neovim or run `:Lazy sync` to install the plugin. The theme will load on startup.
 
-## 手动安装
+## Built-in package manager
 
-运行 `:echo stdpath('config')` 确认配置目录。下面的命令使用 Linux 和 macOS 上的默认路径；如果你设置过 `XDG_CONFIG_HOME` 或 `NVIM_APPNAME`，请用 Neovim 显示的实际路径替换 `~/.config/nvim`。
+Clone the repository into a `pack/*/start` directory under Neovim's data directory. You can find that directory with `:echo stdpath('data')`. The commands below use its default path on Linux and macOS.
 
 ```sh
-git clone https://github.com/LichKing-W/phosphor.nvim.git
-mkdir -p ~/.config/nvim/colors
-cp phosphor.nvim/colors/phosphor.lua ~/.config/nvim/colors/phosphor.lua
+mkdir -p ~/.local/share/nvim/site/pack/themes/start
+git clone https://github.com/LichKing-W/phosphor.nvim.git \
+  ~/.local/share/nvim/site/pack/themes/start/phosphor.nvim
 ```
 
-在 Neovim 的 `init.lua` 中加入以下两行，使主题在启动时生效。
+Add the following to your `init.lua` and restart Neovim.
 
 ```lua
 vim.opt.termguicolors = true
 vim.cmd.colorscheme("phosphor")
 ```
 
-使用 `init.vim` 时，改用以下写法。
+For `init.vim`, use `set termguicolors` and `colorscheme phosphor`. Update the package by running `git pull` inside the cloned directory.
 
-```vim
-set termguicolors
-colorscheme phosphor
-```
+## Loading and troubleshooting
 
-更新时，在克隆的仓库里执行 `git pull`，然后重新复制 `colors/phosphor.lua`。
+- Run `:colorscheme phosphor` to switch to Phosphor in the current session.
+- If Neovim reports `E185: Cannot find color scheme 'phosphor'`, check whether the plugin is installed. Run `:lua print(vim.inspect(vim.api.nvim_get_runtime_file("colors/phosphor.lua", true)))` to see which theme files Neovim can find.
+- If the colors look wrong in a terminal, use `:set termguicolors?` to check whether true color is enabled.
 
-## 检查加载结果
-
-- 运行 `:colorscheme phosphor`，可在当前会话切换到 Phosphor。
-- 如果收到 `E185: Cannot find color scheme 'phosphor'`，运行 `:lua print(vim.inspect(vim.api.nvim_get_runtime_file("colors/phosphor.lua", true)))` 查看 Neovim 能找到哪些主题文件。使用 lazy.nvim 时，先执行 `:Lazy sync` 并重启。
-- 如果终端里的颜色不如预期，运行 `:set termguicolors?` 确认真彩色设置。
+Neovim discovers the theme from `colors/phosphor.lua` at the repository root. That file is the plugin's entry point.
